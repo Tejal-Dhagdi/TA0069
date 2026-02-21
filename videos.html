@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Gallery — Stable Skill Swap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .video-card {
+      background: var(--color-bg-card);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .video-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    .video-player-container {
+      width: 100%;
+      background: #000;
+      aspect-ratio: 16/9;
+    }
+
+    .video-player-container video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .video-info {
+      padding: 1rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .video-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--color-text);
+    }
+
+    .video-meta {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      margin-bottom: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .video-category {
+      background: var(--color-bg);
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--radius);
+      color: var(--color-accent);
+    }
+
+    .video-desc {
+      font-size: 0.9rem;
+      color: var(--color-text);
+      opacity: 0.8;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .no-videos {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem;
+      background: var(--color-bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px dashed var(--color-border);
+      color: var(--color-text-muted);
+    }
+  </style>
+</head>
+
+<body class="dashboard-page">
+  <header class="header">
+    <div class="container header-inner">
+      <a href="dashboard.html" class="logo">
+        <span class="logo-icon">⇄</span>
+        <span class="logo-text">Stable Skill Swap</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li class="nav-section-dashboard"><a href="dashboard.html">Dashboard</a></li>
+          <li class="nav-divider" aria-hidden="true"></li>
+          <li><a href="browse-skills.html">Browse skills</a></li>
+          <li><a href="exchange.html">Exchange</a></li>
+          <li><a href="videos.html" class="active">Videos</a></li>
+          <li><a href="history.html">History</a></li>
+          <li><a href="profile.html">Profile</a></li>
+          <li class="nav-divider" aria-hidden="true"></li>
+          <li><span class="nav-coins" id="header-coins">—</span></li>
+          <li><a href="#" class="btn btn-ghost" id="logout-btn">Log out</a></li>
+        </ul>
+      </nav>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="dashboard-main">
+    <div class="container">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end;">
+        <div>
+          <h1 class="page-title">Video Gallery</h1>
+          <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Watch tutorials and skill demonstrations uploaded
+            by the community.</p>
+        </div>
+        <a href="profile.html" class="btn btn-primary btn-sm">Upload Video</a>
+      </div>
+
+      <div class="videos-grid" id="videos-grid">
+        <div class="no-videos" style="display: none;" id="no-videos">Loading videos...</div>
+      </div>
+    </div>
+  </main>
+
+  <script src="auth.js"></script>
+  <script src="videos.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>

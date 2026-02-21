@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse skills — Stable Skill Swap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dashboard-page">
+  <header class="header">
+    <div class="container header-inner">
+      <a href="dashboard.html" class="logo">
+        <span class="logo-icon">⇄</span>
+        <span class="logo-text">Stable Skill Swap</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li class="nav-section-dashboard">
+            <a href="dashboard.html">Dashboard</a>
+          </li>
+          <li class="nav-divider" aria-hidden="true"></li>
+          <li><a href="browse-skills.html" class="active">Browse skills</a></li>
+          <li><a href="exchange.html">Exchange</a></li>
+          <li><a href="profile.html">Profile</a></li>
+          <li class="nav-divider" aria-hidden="true"></li>
+          <li><span class="nav-coins" id="header-coins">—</span></li>
+          <li><a href="#" class="btn btn-ghost" id="logout-btn">Log out</a></li>
+        </ul>
+      </nav>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="browse-main">
+    <div class="container">
+      <h1 class="page-title">Browse skills</h1>
+      <p class="page-subtitle">Find a skill you need and request a swap.</p>
+
+      <div class="browse-your-skills" id="browse-your-skills">
+        <h2 class="browse-section-title">Your skills</h2>
+        <p class="browse-section-desc">Skills you added on your profile. Others can request these for a swap.</p>
+        <div class="skills-browse-list" id="skills-your-list"></div>
+        <p class="browse-empty" id="your-skills-empty">You haven't added any skills yet. <a href="profile.html">Add skills on your profile</a>.</p>
+      </div>
+
+      <h2 class="browse-section-title" id="others-title">Skills from others</h2>
+      <div class="browse-toolbar">
+        <input type="search" id="search-skills" class="search-input" placeholder="Search skills..." aria-label="Search skills">
+        <select id="filter-category" class="filter-select" aria-label="Filter by category">
+          <option value="">All categories</option>
+          <option value="design">Design</option>
+          <option value="tech">Tech</option>
+          <option value="writing">Writing</option>
+          <option value="tutoring">Tutoring</option>
+          <option value="language">Language</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+
+      <div class="skills-browse-list" id="skills-browse-list">
+        <!-- Filled by JS -->
+      </div>
+      <p class="browse-empty" id="browse-empty" hidden>No skills found. Add your own skills on your <a href="profile.html">profile</a>.</p>
+    </div>
+  </main>
+
+  <script src="auth.js"></script>
+  <script src="browse-skills.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

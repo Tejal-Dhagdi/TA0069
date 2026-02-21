@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign up — Stable Skill Swap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="auth-page">
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">⇄</span>
+        <span class="logo-text">Stable Skill Swap</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="login.html" class="btn btn-ghost">Log in</a></li>
+        </ul>
+      </nav>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <h1 class="auth-title">Create account</h1>
+      <p class="auth-subtitle">Join Stable Skill Swap and start trading skills.</p>
+
+      <form id="register-form" class="auth-form" novalidate>
+        <div class="form-group">
+          <label for="register-name">Full name</label>
+          <input type="text" id="register-name" name="name" required placeholder="Your name" autocomplete="name">
+          <span class="form-error" id="register-name-error" role="alert"></span>
+        </div>
+        <div class="form-group">
+          <label for="register-email">Email</label>
+          <input type="email" id="register-email" name="email" required placeholder="you@example.com" autocomplete="email">
+          <span class="form-error" id="register-email-error" role="alert"></span>
+        </div>
+        <div class="form-group">
+          <label for="register-password">Password</label>
+          <input type="password" id="register-password" name="password" required placeholder="••••••••" autocomplete="new-password" minlength="6">
+          <span class="form-error" id="register-password-error" role="alert"></span>
+        </div>
+        <div class="form-group">
+          <label for="register-confirm">Confirm password</label>
+          <input type="password" id="register-confirm" name="confirm" required placeholder="••••••••" autocomplete="new-password">
+          <span class="form-error" id="register-confirm-error" role="alert"></span>
+        </div>
+        <p class="form-error form-error-general" id="register-general-error" role="alert"></p>
+        <button type="submit" class="btn btn-primary btn-lg btn-block">Sign up</button>
+      </form>
+
+      <p class="auth-footer">
+        Already have an account? <a href="login.html">Log in</a>
+      </p>
+    </div>
+  </main>
+
+  <script src="auth.js"></script>
+  <script>
+    (function() {
+      var form = document.getElementById('register-form');
+      if (!form) return;
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var name = document.getElementById('register-name').value.trim();
+        var email = document.getElementById('register-email').value.trim();
+        var password = document.getElementById('register-password').value;
+        var confirm = document.getElementById('register-confirm').value;
+        var nameErr = document.getElementById('register-name-error');
+        var emailErr = document.getElementById('register-email-error');
+        var passErr = document.getElementById('register-password-error');
+        var confirmErr = document.getElementById('register-confirm-error');
+        var generalErr = document.getElementById('register-general-error');
+        nameErr.textContent = '';
+        emailErr.textContent = '';
+        passErr.textContent = '';
+        confirmErr.textContent = '';
+        generalErr.textContent = '';
+        var valid = true;
+        if (!name) {
+          nameErr.textContent = 'Name is required';
+          valid = false;
+        }
+        if (!email) {
+          emailErr.textContent = 'Email is required';
+          valid = false;
+        }
+        if (!password) {
+          passErr.textContent = 'Password is required';
+          valid = false;
+        } else if (password.length < 6) {
+          passErr.textContent = 'Password must be at least 6 characters';
+          valid = false;
+        }
+        if (password !== confirm) {
+          confirmErr.textContent = 'Passwords do not match';
+          valid = false;
+        }
+        if (!valid) return;
+        var result = window.StableSkillSwapAuth && window.StableSkillSwapAuth.register({ name: name, email: email, password: password });
+        if (result && result.success) {
+          window.location.href = 'dashboard.html';
+        } else {
+          generalErr.textContent = result && result.message ? result.message : 'Something went wrong. Please try again.';
+        }
+      });
+    })();
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Stable Skill Swap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dashboard-page">
+  <header class="header">
+    <div class="container header-inner">
+      <a href="dashboard.html" class="logo">
+        <span class="logo-icon">⇄</span>
+        <span class="logo-text">Stable Skill Swap</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li class="nav-section-dashboard">
+            <a href="dashboard.html" class="active">Dashboard</a>
+          </li>
+          <li class="nav-divider" aria-hidden="true"></li>
+          <li><a href="browse-skills.html">Browse skills</a></li>
+          <li><a href="exchange.html">Exchange</a></li>
+          <li><a href="profile.html">Profile</a></li>
+          <li class="nav-divider" aria-hidden="true"></li>
+          <li><span class="nav-coins" id="header-coins">—</span></li>
+          <li><a href="#" class="btn btn-ghost" id="logout-btn">Log out</a></li>
+        </ul>
+      </nav>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="dashboard-main">
+    <div class="container">
+      <h1 class="dashboard-welcome" id="dashboard-welcome">Welcome back</h1>
+
+      <div class="dashboard-grid">
+        <section class="dashboard-card dashboard-card-user">
+          <h2 class="dashboard-card-title">Your profile</h2>
+          <div class="user-info" id="user-info">
+            <div class="user-avatar" id="user-avatar">?</div>
+            <div class="user-details">
+              <p class="user-name" id="user-name">—</p>
+              <p class="user-email" id="user-email">—</p>
+              <a href="profile.html" class="link">Edit profile</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="dashboard-card dashboard-card-credits">
+          <h2 class="dashboard-card-title">Skill Coins</h2>
+          <div class="credits-display" id="credits-display">
+            <span class="credits-icon">🪙</span>
+            <span class="credits-value" id="credits-value">—</span>
+            <span class="credits-label">available</span>
+          </div>
+          <p class="credits-desc">Use Skill Coins to participate in swaps. Earn more by completing exchanges.</p>
+          <div class="credits-actions">
+            <a href="#" class="btn btn-outline btn-sm">How to earn</a>
+            <a href="browse-skills.html" class="btn btn-primary btn-sm">Browse skills</a>
+          </div>
+        </section>
+      </div>
+
+      <section class="dashboard-card dashboard-card-main">
+        <h2 class="dashboard-card-title">Activity</h2>
+        <div class="dashboard-placeholder" id="dashboard-activity">
+          <p class="placeholder-text">Your recent swaps and requests will appear here.</p>
+          <a href="browse-skills.html" class="btn btn-outline">Find a swap</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="auth.js"></script>
+  <script src="dashboard.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

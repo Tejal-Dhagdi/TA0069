@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in — Stable Skill Swap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="auth-page">
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">⇄</span>
+        <span class="logo-text">Stable Skill Swap</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="register.html" class="btn btn-outline">Sign up</a></li>
+        </ul>
+      </nav>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <h1 class="auth-title">Log in</h1>
+      <p class="auth-subtitle">Welcome back. Sign in to continue swapping skills.</p>
+
+      <form id="login-form" class="auth-form" novalidate>
+        <div class="form-group">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" name="email" required placeholder="you@example.com" autocomplete="email">
+          <span class="form-error" id="login-email-error" role="alert"></span>
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" name="password" required placeholder="••••••••" autocomplete="current-password">
+          <span class="form-error" id="login-password-error" role="alert"></span>
+        </div>
+        <p class="form-error form-error-general" id="login-general-error" role="alert"></p>
+        <button type="submit" class="btn btn-primary btn-lg btn-block">Log in</button>
+      </form>
+
+      <p class="auth-footer">
+        Don’t have an account? <a href="register.html">Sign up</a>
+      </p>
+    </div>
+  </main>
+
+  <script src="auth.js"></script>
+  <script>
+    (function() {
+      var form = document.getElementById('login-form');
+      if (!form) return;
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var email = document.getElementById('login-email').value.trim();
+        var password = document.getElementById('login-password').value;
+        var emailErr = document.getElementById('login-email-error');
+        var passErr = document.getElementById('login-password-error');
+        var generalErr = document.getElementById('login-general-error');
+        emailErr.textContent = '';
+        passErr.textContent = '';
+        generalErr.textContent = '';
+        var valid = true;
+        if (!email) {
+          emailErr.textContent = 'Email is required';
+          valid = false;
+        }
+        if (!password) {
+          passErr.textContent = 'Password is required';
+          valid = false;
+        }
+        if (!valid) return;
+        var result = window.StableSkillSwapAuth && window.StableSkillSwapAuth.login(email, password);
+        if (result && result.success) {
+          window.location.href = 'dashboard.html';
+        } else {
+          generalErr.textContent = result && result.message ? result.message : 'Invalid email or password. Try again or sign up.';
+        }
+      });
+    })();
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
